@@ -61,9 +61,8 @@
 /* Support shortcuts and an accessible, progressively enhanced screenshot viewer. */
 :root{--gold-text:#795b32;--focus-ring:#795b32}
 .eyebrow,.faq summary:hover{color:var(--gold-text)}
-.showcase-section .eyebrow,.showcase-heading h2 span,.showcase-number{color:#795b32}
+.showcase-section .eyebrow,.showcase-heading h2 span,.showcase-number{color:var(--gold-text)}
 a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--focus-ring);outline-offset:4px}
-.showcase-section a:focus-visible{outline-color:#795b32}
 .hero-help-link{min-height:44px}
 .showcase-image{position:relative;display:block}
 .screenshot-enlarge{position:absolute;display:grid;place-items:center;right:10px;bottom:10px;width:44px;height:44px;background:#17243b;color:#fff;border-radius:50%;font-size:1.35rem;line-height:1}
