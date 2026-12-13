@@ -57,3 +57,21 @@
 .plan-card .plan-key{font-size:clamp(1.2rem,2.55vw,1.55rem);line-height:1.2;color:var(--ink);font-weight:720;margin-bottom:9px;letter-spacing:-.025em}
 .plans-note{font-size:.91rem}
 @media(max-width:680px){.plans-inner{padding-block:53px}.plans-grid{grid-template-columns:minmax(0,1fr);gap:12px}.plan-card{padding:20px}}
+
+/* Support shortcuts and an accessible, progressively enhanced screenshot viewer. */
+:root{--gold-text:#795b32;--focus-ring:#795b32}
+.eyebrow,.faq summary:hover{color:var(--gold-text)}
+.showcase-section .eyebrow,.showcase-heading h2 span,.showcase-number{color:var(--gold-text)}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--focus-ring);outline-offset:4px}
+.hero-help-link{min-height:44px}
+.showcase-image{position:relative;display:block}
+.screenshot-enlarge{position:absolute;display:grid;place-items:center;right:10px;bottom:10px;width:44px;height:44px;background:#17243b;color:#fff;border-radius:50%;font-size:1.35rem;line-height:1}
+.screenshot-dialog{width:min(100% - 24px,660px);max-width:none;max-height:calc(100% - 24px);max-height:calc(100dvh - 24px);padding:0;border:1px solid var(--line);border-radius:20px;background:var(--surface);color:var(--ink);overscroll-behavior:contain}
+.screenshot-dialog::backdrop{background:rgb(14 21 34 / .78)}
+.screenshot-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;position:sticky;top:0;background:var(--surface);border-bottom:1px solid var(--line)}
+.screenshot-toolbar h2{margin:0;font-size:1rem;line-height:1.35}
+.screenshot-toolbar button{font:inherit;font-weight:650;background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:4px 12px;cursor:pointer;white-space:nowrap}
+.screenshot-full{display:block;width:100%;max-width:620px;height:auto;margin-inline:auto}
+@media(max-width:420px){.hero-actions{column-gap:18px;row-gap:4px}}
+@media(prefers-color-scheme:dark){:root{--gold-text:#dfc69e;--focus-ring:#dfc69e}}
+body:has(.screenshot-dialog[open]){overflow:hidden}

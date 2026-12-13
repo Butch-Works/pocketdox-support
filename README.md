@@ -12,6 +12,6 @@ Enable GitHub Pages in **Settings → Pages → Build and deployment**, choose *
 
 ## App preview images
 
-The support page includes a responsive, non-scrolling five-screen grid gallery in `index.html` (`#explore`). The optimised WebP assets live in `assets/screenshots/`. Keep image descriptions and the sample-data disclaimer current when replacing screenshots. The App Store download link is in the hero and footer. The support FAQ remains at `#questions`, and no JavaScript or build step is required.
+The support page includes a responsive, non-scrolling five-screen grid gallery in `index.html` (`#explore`). The optimised WebP assets live in `assets/screenshots/`. Keep image descriptions and the sample-data disclaimer current when replacing screenshots. The App Store download link is in the hero and footer. The FAQ and contact links are `#questions` and `#contact`. `gallery.js` progressively enhances the gallery with a keyboard-accessible dialog; the image links work without JavaScript. No build step is required.
 
 The upcoming pricing section is informational only; keep it marked as planned until the Free tier and Full Access are actually live.
