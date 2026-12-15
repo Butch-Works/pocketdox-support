@@ -23,3 +23,5 @@ The upcoming pricing section is informational only; keep it marked as planned un
 - For 1.1, new originals go to Files → iCloud Drive → PocketDox. Keep file recovery separate from Restore Purchase.
 - Describe the Library’s free limit as 15 active documents. Existing files remain accessible at the limit. Full Access is planned as a one-time NZ$4.99 upgrade.
 - Capture real PocketDox screens on simulators with fictional files. Keep native App Store PNGs separate from optimised site images. Only publish screenshots that match the version described on the page.
+
+The 1.1 preview gallery shows Home, Library (including the free document count), a sample PDF, Search, and Settings. In the next iOS build, Settings → Help & About links to the website and shows the shared support email.
