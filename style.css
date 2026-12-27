@@ -71,7 +71,7 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 .screenshot-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;position:sticky;top:0;background:var(--surface);border-bottom:1px solid var(--line)}
 .screenshot-toolbar h2{margin:0;font-size:1rem;line-height:1.35}
 .screenshot-toolbar button{font:inherit;font-weight:650;background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:4px 12px;cursor:pointer;white-space:nowrap}
-.screenshot-full{display:block;width:100%;max-width:620px;height:auto;margin-inline:auto}
+
 @media(max-width:420px){.hero-actions{column-gap:18px;row-gap:4px}}
 @media(prefers-color-scheme:dark){:root{--gold-text:#dfc69e;--focus-ring:#dfc69e}}
 body:has(.screenshot-dialog[open]){overflow:hidden}
@@ -127,3 +127,11 @@ body:has(.screenshot-dialog[open]){overflow:hidden}
 .showcase-card figcaption{min-height:52px;padding:12px 52px 0 5px}
 
 .iphone-glass .iphone-screen img{height:100%;object-fit:contain}
+
+.preview-device{--rim-light:#c2c6cc;--rim-dark:#818791}
+
+/* Keep the original phone geometry in the expanded screenshot. */
+.preview-stage{padding:20px 14px 26px}
+.preview-device{width:min(100%,460px);margin-inline:auto;isolation:isolate}
+.screenshot-toolbar{z-index:2}
+.screenshot-toolbar button:focus-visible{outline:2px solid currentColor;outline-offset:2px}

@@ -2,6 +2,7 @@ const dialog = document.querySelector(".screenshot-dialog");
 if (dialog && typeof dialog.showModal === "function") {
   const title = dialog.querySelector("#screenshot-title");
   const full = dialog.querySelector(".screenshot-full");
+  const device = dialog.querySelector(".preview-device");
   let opener;
 
   for (const link of document.querySelectorAll("[data-screenshot-title]")) {
@@ -11,12 +12,13 @@ if (dialog && typeof dialog.showModal === "function") {
       event.preventDefault();
       opener = link;
       title.textContent = link.dataset.screenshotTitle;
-      full.alt = link.querySelector("img").alt;
+      full.alt = (link.querySelector("img")?.alt || link.closest("figure")?.querySelector("img")?.alt || link.dataset.screenshotTitle);
       full.src = link.href;
+      device.classList.toggle("preview-cri", link.hasAttribute("data-cri"));
+      device.classList.toggle("preview-pocket", link.hasAttribute("data-pocket"));
       dialog.showModal();
       dialog.scrollTop = 0;
     });
   }
-
   dialog.addEventListener("close", () => opener?.focus({ preventScroll: true }));
 }
