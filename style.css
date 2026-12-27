@@ -21,7 +21,7 @@
 .showcase-card{grid-column:span 2;min-width:0;margin:0}
 .showcase-card:nth-child(4){grid-column:2 / span 2}
 .showcase-card:nth-child(5){grid-column:4 / span 2}
-.showcase-image{overflow:hidden;border-radius:24px;background:#fff;border:1px solid #e8e2d7;box-shadow:0 12px 28px rgba(24,35,57,.085),0 2px 8px rgba(24,35,57,.025);transition:transform .2s ease,box-shadow .2s ease}
+.showcase-image{transition:transform .2s ease,box-shadow .2s ease}
 .showcase-image img{display:block;width:100%;height:auto;aspect-ratio:620/1348}
 .showcase-card:hover .showcase-image{transform:translateY(-3px);box-shadow:0 16px 36px rgba(24,35,57,.13)}
 .showcase-card figcaption{display:flex;align-items:center;gap:13px;padding:16px 5px 0;color:#17243b;font-size:.95rem;font-weight:650;letter-spacing:-.015em}
@@ -39,7 +39,7 @@
   .showcase-intro{max-width:510px;margin-top:18px;font-size:.99rem}
   .showcase-gallery{grid-template-columns:minmax(0,1fr);row-gap:34px;justify-items:center}
   .showcase-card,.showcase-card:nth-child(4),.showcase-card:nth-child(5){grid-column:1;width:min(100%,390px)}
-  .showcase-image{border-radius:20px}
+
   .showcase-note{margin-top:31px;font-size:.79rem}
 }
 @media(prefers-reduced-motion:reduce){.showcase-image{transition:none}.showcase-card:hover .showcase-image{transform:none}}
@@ -65,7 +65,7 @@
 a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--focus-ring);outline-offset:4px}
 .hero-help-link{min-height:44px}
 .showcase-image{position:relative;display:block}
-.screenshot-enlarge{position:absolute;display:grid;place-items:center;right:10px;bottom:10px;width:44px;height:44px;background:#17243b;color:#fff;border-radius:50%;font-size:1.35rem;line-height:1}
+.screenshot-enlarge{position:absolute;display:grid;place-items:center;right:13px;bottom:13px;width:44px;height:44px;background:#17243b;color:#fff;border-radius:50%;font-size:1.35rem;line-height:1}
 .screenshot-dialog{width:min(100% - 24px,660px);max-width:none;max-height:calc(100% - 24px);max-height:calc(100dvh - 24px);padding:0;border:1px solid var(--line);border-radius:20px;background:var(--surface);color:var(--ink);overscroll-behavior:contain}
 .screenshot-dialog::backdrop{background:rgb(14 21 34 / .78)}
 .screenshot-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;position:sticky;top:0;background:var(--surface);border-bottom:1px solid var(--line)}
@@ -75,3 +75,43 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 @media(max-width:420px){.hero-actions{column-gap:18px;row-gap:4px}}
 @media(prefers-color-scheme:dark){:root{--gold-text:#dfc69e;--focus-ring:#dfc69e}}
 body:has(.screenshot-dialog[open]){overflow:hidden}
+
+/* Portfolio iPhone mockup. The source screenshot and its controls stay intact. */
+.iphone-shot{
+  --device-radius:clamp(1.45rem,3.5vw,2.15rem);
+  --screen-radius:calc(var(--device-radius) - .48rem);
+  --rim-light:#939c98;
+  --rim-dark:#3d4641;
+  position:relative;
+  isolation:isolate;
+  padding:.45rem;
+  border:1px solid var(--rim-dark);
+  border-radius:var(--device-radius);
+  background:linear-gradient(120deg,var(--rim-light),var(--rim-dark) 36%,#66716a 75%,var(--rim-light));
+  box-shadow:0 1.15rem 1.5rem -.9rem #27332977,0 .2rem .35rem #2733293d,inset 0 0 0 1px #ffffff60;
+}
+.iphone-shot::before,.iphone-shot::after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  width:3px;
+  border-radius:2px;
+  background:var(--rim-dark);
+  pointer-events:none;
+}
+.iphone-shot::before{left:-3px;top:17%;height:7%;box-shadow:0 2.25rem var(--rim-dark)}
+.iphone-shot::after{right:-3px;top:24%;height:10%}
+.iphone-screen{
+  display:block;
+  position:relative;
+  overflow:hidden;
+  border:1px solid #101210;
+  border-radius:var(--screen-radius);
+  background:#111311;
+  box-shadow:0 0 0 3px #111311;
+}
+
+.showcase-image.iphone-shot{--rim-light:#c3b39e;--rim-dark:#695e50}
+/* Keep the zoom affordance next to the caption, off the app UI. */
+.iphone-shot .screenshot-enlarge{right:0;bottom:-52px}
+.showcase-card figcaption{min-height:52px;padding:12px 52px 0 5px}
